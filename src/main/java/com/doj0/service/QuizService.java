@@ -1,6 +1,7 @@
 package com.doj0.service;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
@@ -17,9 +18,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class QuizService {
 
-    private QuestionRepository questionRepository;
-    private AnswerValidator answerValidator;
-    private QuizScorerService quizScorerService;
+    private final QuestionRepository questionRepository;
+    private final AnswerValidator answerValidator;
+    private final QuizScorerService quizScorerService;
 
     private QuizSession currentSession;
 
@@ -44,7 +45,7 @@ public class QuizService {
         currentSession = new QuizSession(
             generateSessionId(), 
             questions,
-            null, 
+            new HashMap<>(), 
             LocalDateTime.now(), 
             null, 
             QuizSessionStatus.IN_PROGRESS
