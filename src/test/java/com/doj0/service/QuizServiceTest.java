@@ -31,16 +31,19 @@ public class QuizServiceTest {
 
     private FakeQuestionRepository questionRepository;
     private StubQuizScorerService quizScorerService;
+    private StubQuizResultService quizResultService;
     private QuizService quizService;
 
     @BeforeEach
     void setup() {
         questionRepository = new FakeQuestionRepository();
         quizScorerService = new StubQuizScorerService();
+        quizResultService = new StubQuizResultService();
         quizService = new QuizService(
             questionRepository,
             new AnswerValidator(),
-            quizScorerService
+            quizScorerService,
+            quizResultService
         );
     }
 
@@ -176,6 +179,7 @@ public class QuizServiceTest {
         assertEquals(QuizSessionStatus.COMPLETED, session.getStatus());
         assertNotNull(session.getCompletedAt());
         assertSame(session, quizScorerService.getReceivedSession());
+        assertSame(expected, quizResultService.getSavedResult());
     }
 
     @Test
@@ -289,6 +293,24 @@ public class QuizServiceTest {
         public QuizResult calculateResult(QuizSession session) {
             this.receivedSession = session;
             return resultToReturn;
+        }
+    }
+
+    private static class StubQuizResultService extends QuizResultService {
+
+        private QuizResult savedResult;
+
+        StubQuizResultService() {
+            super(result -> { });
+        }
+
+        QuizResult getSavedResult() {
+            return savedResult;
+        }
+
+        @Override
+        public void saveResult(QuizResult result) {
+            this.savedResult = result;
         }
     }
 }
