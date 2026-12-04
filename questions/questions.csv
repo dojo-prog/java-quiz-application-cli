@@ -1,0 +1,21 @@
+id,questionType,prompt,choiceA,choiceB,choiceC,choiceD,correctAnswer,points
+Q001,MULTIPLE_CHOICE,Which keyword is used to create an object in Java?,class,new,static,this,B,1
+Q002,MULTIPLE_CHOICE,Which data type is used to store whole numbers?,double,int,String,boolean,B,1
+Q003,MULTIPLE_CHOICE,Which OOP principle hides internal object details?,Inheritance,Polymorphism,Encapsulation,Abstraction,C,2
+Q004,MULTIPLE_CHOICE,Which keyword allows a class to inherit another class?,implements,extends,super,interface,B,1
+Q005,MULTIPLE_CHOICE,Which collection does not allow duplicate elements?,ArrayList,HashMap,HashSet,LinkedList,C,1
+Q006,MULTIPLE_CHOICE,Which method is the entry point of a standard Java application?,start(),run(),main(),init(),C,1
+Q007,MULTIPLE_CHOICE,Which keyword prevents a method from being overridden?,static,final,private,abstract,B,2
+Q008,MULTIPLE_CHOICE,Which interface represents a function with one abstract method?,Runnable,Serializable,Comparable,FunctionalInterface,A,2
+Q009,MULTIPLE_CHOICE,Which Stream operation transforms each element?,filter(),map(),sorted(),count(),B,2
+Q010,MULTIPLE_CHOICE,Which class is commonly used to read text files efficiently?,FileWriter,BufferedReader,ObjectOutputStream,PrintWriter,B,2
+Q011,TRUE_FALSE,Java supports multiple inheritance of classes.,,,,,FALSE,1
+Q012,TRUE_FALSE,A constructor has a return type.,,,,,FALSE,1
+Q013,TRUE_FALSE,An interface can contain default methods.,,,,,TRUE,1
+Q014,TRUE_FALSE,The String class in Java is immutable.,,,,,TRUE,1
+Q015,TRUE_FALSE,HashMap allows duplicate keys.,,,,,FALSE,1
+Q016,IDENTIFICATION,What keyword is used to declare a class in Java?,,,,,class,2
+Q017,IDENTIFICATION,What keyword is used to implement an interface?,,,,,implements,2
+Q018,IDENTIFICATION,What interface must a class implement to support standard Java object serialization?,,,,,Serializable,2
+Q019,IDENTIFICATION,What Java collection stores elements as key-value pairs?,,,,,Map,2
+Q020,IDENTIFICATION,What keyword is used to explicitly refer to the current object?,,,,,this,2
