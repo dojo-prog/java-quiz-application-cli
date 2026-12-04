@@ -20,5 +20,14 @@ public class QuizSession {
     private Map<String, String> answers;
     private LocalDateTime startedAt;
     private LocalDateTime completedAt;
-    private QuizSessionStatus status; 
+    private QuizSessionStatus status;
+    
+    public void addAnswer(String questionId, String answer) {
+        answers.put(questionId, answer);
+    }
+
+    public void complete() {
+        completedAt = LocalDateTime.now();
+        status = QuizSessionStatus.COMPLETED;
+    }
 }
