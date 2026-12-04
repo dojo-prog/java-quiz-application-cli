@@ -2,7 +2,7 @@ package com.doj0.application;
 
 public class QuizApplication {
 
-    public static start() {
+    public static void start() {
         System.out.println("Test");
     }
 }
