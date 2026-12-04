@@ -21,6 +21,7 @@ public class QuizService {
     private final QuestionRepository questionRepository;
     private final AnswerValidator answerValidator;
     private final QuizScorerService quizScorerService;
+    private final QuizResultService quizResultService;
 
     private QuizSession currentSession;
 
@@ -95,9 +96,13 @@ public class QuizService {
 
         currentSession.complete();
 
-        return quizScorerService.calculateResult(
+        QuizResult result = quizScorerService.calculateResult(
             currentSession
         );
+
+        quizResultService.saveResult(result);
+
+        return result;
     }
 
     public QuizSession getCurrentSession() {
